@@ -1,0 +1,74 @@
+.tracking-tight {
+  letter-spacing: -0.02em;
+}
+
+.novex-logo-icon {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.novex-link {
+  position: relative;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #1e293b;
+  padding-bottom: 0.45rem;
+  transition: color 0.15s ease;
+}
+
+.novex-link:hover {
+  color: #2563eb;
+}
+
+/* Active blue text + bottom underline bar like NOVEX */
+.novex-link.active-link {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+.novex-link.active-link::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background-color: #2563eb;
+  border-radius: 2px;
+}
+
+.nav-icon-btn {
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-icon-btn:hover {
+  color: #2563eb !important;
+}
+
+.cart-badge {
+  font-size: 0.65rem;
+  padding: 0.25em 0.48em;
+}
+
+.user-avatar-btn {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.user-avatar-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb !important;
+}
+
+.brand-icon {
+    width: 250px;
+    height: 100%;
+    object-fit: cover;
+}

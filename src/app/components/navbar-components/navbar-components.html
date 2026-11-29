@@ -1,31 +1,93 @@
 <header class="sticky-top bg-white border-bottom">
+  <nav class="navbar navbar-expand-lg navbar-light py-3">
+    <div class="container">
+  
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-dark m-0" routerLink="/">
+        <img class="brand-icon" src="../assets/icon/NavIcon.png" alt="">
+      </a>
 
-    <div class="bg-dark text-white py-1 small">
+   
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#novexNavbar"
+        aria-controls="novexNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        <div class="container d-flex justify-content-center align-items-center">
+  
+      <div class="collapse navbar-collapse" id="novexNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
+          @for (item of navbar; track item.name) {
+            @if (item.isDropDown) {
+            
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link novex-link dropdown-toggle d-flex align-items-center gap-1"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  {{ item.name }}
+                </a>
+                <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
+                  @for (cat of category; track cat.category_id) {
+                    <li>
+                      <a
+                        class="dropdown-item py-2 d-flex align-items-center gap-2"
+                        [routerLink]="item.path"
+                        [queryParams]="{ category: cat.category_id }"
+                      >
 
-            <span>
+            
+                        <i [class]="cat.icon + ' text-primary small'"></i>
+                        <span>{{ cat.category_name }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </li>
+            } @else {
+           
+              <li class="nav-item">
+                <a
+                  class="nav-link novex-link"
+                  [routerLink]="item.path"
+                  routerLinkActive="active-link"
+                  [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                >
+                {{item.name}}
+                </a>
+              </li>
+            }
+          }
+        </ul>
 
-                Free Express Delivery on orders over $150 | Office 2-Year Warranty
+        <div class="d-flex align-items-center gap-4 mt-3 mt-lg-0">
+   
+          <a routerLink="/shop" class="nav-icon-btn text-dark" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
 
+       
+          <a routerLink="/cart" class="nav-icon-btn text-dark position-relative" aria-label="Shopping cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary cart-badge">
+              2
             </span>
+          </a>
 
-
-
+        
+          <a routerLink="/auth" class="user-avatar-btn d-inline-flex align-items-center justify-content-center rounded-circle text-dark" aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+          </a>
         </div>
-
+      </div>
     </div>
-
-    <nav class="navbar navbar-expand-lg navbar-light py-3">
-
-        <div class="container gap-3">
-
-            <a class="navbar-brand d-flex align-items-center gap-2 m-0">
-                
-            </a>
-
-        </div>
-
-    </nav>
-
+  </nav>
 </header>
