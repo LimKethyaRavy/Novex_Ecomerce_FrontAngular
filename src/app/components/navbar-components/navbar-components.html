@@ -23,37 +23,7 @@
       <div class="collapse navbar-collapse" id="novexNavbar">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
           @for (item of navbar; track item.name) {
-            @if (item.isDropDown) {
-            
-              <li class="nav-item dropdown">
-                <a
-                  class="nav-link novex-link dropdown-toggle d-flex align-items-center gap-1"
-                  href="#"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  {{ item.name }}
-                </a>
-                <ul class="dropdown-menu border-0 shadow-sm rounded-3 py-2">
-                  @for (cat of category; track cat.category_id) {
-                    <li>
-                      <a
-                        class="dropdown-item py-2 d-flex align-items-center gap-2"
-                        [routerLink]="item.path"
-                        [queryParams]="{ category: cat.category_id }"
-                      >
-
-            
-                        <i [class]="cat.icon + ' text-primary small'"></i>
-                        <span>{{ cat.category_name }}</span>
-                      </a>
-                    </li>
-                  }
-                </ul>
-              </li>
-            } @else {
-           
+        
               <li class="nav-item">
                 <a
                   class="nav-link novex-link"
@@ -65,7 +35,7 @@
                 </a>
               </li>
             }
-          }
+          
         </ul>
 
         <div class="d-flex align-items-center gap-4 mt-3 mt-lg-0">
@@ -75,11 +45,13 @@
           </a>
 
        
-          <a routerLink="/cart" class="nav-icon-btn text-dark position-relative" aria-label="Shopping cart">
+          <a routerLink="/cart" class="nav-icon-btn text-dark position-relative" [attr.aria-label]="'Shopping cart, ' + cartCount + ' items'">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary cart-badge">
-              2
-            </span>
+            @if (cartCount > 0) {
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary cart-badge">
+                {{ cartCount }}
+              </span>
+            }
           </a>
 
         

@@ -1,1 +1,401 @@
-<p>shop-page works!</p>
+
+<div class="shop-page container-fluid py-4 px-lg-5">
+
+
+  <header class="shop-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <span class="shop-eyebrow">NOVEX STORE</span>
+      <h1 class="shop-heading">Explore Technology</h1>
+      <p class="shop-subtitle mb-0">
+        Showing {{ totalItems }} of {{ allProduct.length }} products
+      </p>
+    </div>
+
+    <div class="shop-guarantee">
+      <i class="bi bi-shield-check"></i>
+      <span>Official warranties included</span>
+    </div>
+  </header>
+
+  <div class="row g-4">
+
+    
+    <aside class="col-lg-3 col-xl-2">
+
+      <div class="shop-sidebar">
+
+    
+        <div class="sidebar-section">
+          <div class="sidebar-heading">
+            <span>Categories</span>
+            <i class="bi bi-sliders2"></i>
+          </div>
+
+          <div class="category-list">
+
+            <!-- ALL -->
+            <button
+              type="button"
+              class="category-item"
+              [class.active]="selectedCategoryId === null"
+              (click)="selectCategory(null)">
+
+              <span class="category-label">
+                <i class="bi bi-grid"></i>
+                All Products
+              </span>
+
+              <span class="category-count"
+                [class.active-count]="selectedCategoryId === null">
+                {{ allProduct.length }}
+              </span>
+            </button>
+
+            <!-- CATEGORIES -->
+            @for (cat of category; track cat.category_id) {
+              <button
+                type="button"
+                class="category-item"
+                [class.active]="selectedCategoryId === cat.category_id"
+                (click)="selectCategory(cat.category_id)">
+
+                <span class="category-label">
+                  <i class="bi" [ngClass]="cat.icon"></i>
+                  {{ cat.category_name }}
+                </span>
+
+                <span class="category-count"
+                  [class.active-count]="selectedCategoryId === cat.category_id">
+                  {{ getCategoryCount(cat.category_id) }}
+                </span>
+              </button>
+            }
+
+          </div>
+        </div>
+
+        <!-- PROMOTION -->
+        <div class="care-promo">
+          <div class="care-icon">
+            <i class="bi bi-shield-fill-check"></i>
+          </div>
+
+          <span class="care-label">NOVEX PROTECTION</span>
+
+          <h5>Protect what<br>matters.</h5>
+
+          <p>
+            Enjoy extra peace of mind with extended device protection.
+          </p>
+
+          <button type="button" class="care-btn">
+            Learn More
+            <i class="bi bi-arrow-up-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="col-lg-9 col-xl-10">
+
+      <!-- TOOLBAR -->
+      <section class="shop-toolbar mb-4">
+
+        <div class="row g-3 align-items-center">
+
+          <!-- SEARCH -->
+          <div class="col-12 col-md-6 col-xl-5">
+
+            <div class="shop-search">
+              <i class="bi bi-search"></i>
+
+              <input
+                type="text"
+                placeholder="Search products..."
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="onSearchChange()">
+
+              @if (searchQuery) {
+                <button
+                  type="button"
+                  class="search-clear"
+                  (click)="clearSearch()"
+                  aria-label="Clear search">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              }
+            </div>
+
+          </div>
+
+          <!-- SORT + PAGE SIZE -->
+          <div class="col-12 col-md-6 col-xl-7">
+
+            <div class="toolbar-controls">
+
+              <div class="toolbar-control">
+                <label for="sortBy">Sort</label>
+
+                <select
+                  id="sortBy"
+                  class="shop-select"
+                  [value]="sortBy"
+                  (change)="onSortChange($event)">
+
+                  <option value="featured">Featured Picks</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="newest">Newest</option>
+                  <option value="bestselling">Best Selling</option>
+                  <option value="name-asc">Name: A to Z</option>
+                </select>
+              </div>
+
+              <div class="toolbar-control">
+                <label for="pageSize">Show</label>
+
+                <select
+                  id="pageSize"
+                  class="shop-select page-size-select"
+                  [value]="pageSize"
+                  (change)="onPageSizeChange($event)">
+
+                  <option value="8">8</option>
+                  <option value="16">16</option>
+                  <option value="24">24</option>
+                  <option value="48">48</option>
+                </select>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        @if (searchQuery || selectedCategoryId !== null || sortBy !== 'featured' || pageSize !== 8) {
+
+          <div class="active-filters">
+
+            <span class="filter-caption">Applied:</span>
+
+            @if (selectedCategoryId !== null) {
+              <span class="filter-chip">
+                {{ categoryName(selectedCategoryId) }}
+                <button type="button" (click)="selectCategory(null)">
+                  <i class="bi bi-x"></i>
+                </button>
+              </span>
+            }
+
+            @if (searchQuery) {
+              <span class="filter-chip">
+                {{ searchQuery }}
+                <button type="button" (click)="clearSearch()">
+                  <i class="bi bi-x"></i>
+                </button>
+              </span>
+            }
+
+            <button
+              type="button"
+              class="clear-filters"
+              (click)="resetAllFilters()">
+              Clear all
+            </button>
+
+          </div>
+        }
+
+      </section>
+
+
+     
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 row-cols-xxl-4 g-4 mb-4">
+
+        @for (item of paginatedProducts; track item.pro_id) {
+
+          <div class="col">
+
+            <article class="novex-product-card h-100" [routerLink]="['/product', item.pro_id]">
+
+          
+              <div class="product-visual">
+
+                
+                @if (item.tage) {
+                  <span
+                    class="product-tag"
+                    [ngClass]="{
+                      'tag-new': item.tage === 'NEW',
+                      'tag-hot': item.tage === 'HOT',
+                      'tag-sale': item.tage === 'SALE',
+                      'tag-best': item.tage === 'BestSelling'
+                    }">
+                    {{ item.tage }}
+                  </span>
+                }
+
+                
+                <button
+                  type="button"
+                  class="wishlist-btn"
+                  (click)="$event.stopPropagation()"
+                  aria-label="Add to wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+
+           
+                <img
+                  [src]="item.pro_image"
+                  [alt]="item.pro_name"
+                  (error)="onImgError($event)"
+                  class="product-image">
+
+              </div>
+
+
+           
+              <div class="product-content">
+
+                <span class="product-category">
+                  {{ categoryName(item.category_id) }}
+                </span>
+
+                <h3 class="product-name">
+                  {{ item.pro_name }}
+                </h3>
+
+        
+                <div class="product-rating">
+                  <i class="bi bi-star-fill"></i>
+                  <span class="rating-value">4.8</span>
+                  <span class="rating-reviews"> (2.5k reviews)</span>
+                </div>
+
+              
+                <div class="product-price">
+                  {{ item.price | currency }}
+                </div>
+
+                    
+                <div class="product-price">
+                  ៛ {{ item.price | tokhr }}
+                </div>
+
+             
+                <button
+                  type="button"
+                  class="add-cart-btn"
+                  (click)="addToCart(item); $event.stopPropagation()"
+                  >
+
+                  <i class="bi bi-bag-plus"></i>
+                  <span>Add to Cart</span>
+                </button>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        } @empty {
+
+         
+          <div class="col-12">
+
+            <div class="empty-products">
+
+              <div class="empty-icon">
+                <i class="bi bi-search"></i>
+              </div>
+
+              <h3>No products found</h3>
+
+              <p>
+                We couldn't find any products matching your search.
+                Try changing your filters.
+              </p>
+
+              <button
+                type="button"
+                class="empty-reset-btn"
+                (click)="resetAllFilters()">
+                Reset Filters
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+
+ 
+      @if (totalPages > 1) {
+
+        <div class="shop-pagination">
+
+          <div class="pagination-info">
+            Showing {{ paginatedProducts.length }} of {{ totalItems }} products
+          </div>
+
+          <nav aria-label="Product pagination">
+
+            <ul class="pagination-list">
+
+         
+              <li>
+                <button
+                  type="button"
+                  class="pagination-btn"
+                  [disabled]="currentPage === 1"
+                  (click)="goToPage(currentPage - 1)">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+              </li>
+
+      
+              @for (page of pageNumbers; track page) {
+
+                <li>
+                  <button
+                    type="button"
+                    class="pagination-btn"
+                    [class.current-page]="currentPage === page"
+                    (click)="goToPage(page)">
+                    {{ page }}
+                  </button>
+                </li>
+
+              }
+
+           
+              <li>
+                <button
+                  type="button"
+                  class="pagination-btn"
+                  [disabled]="currentPage === totalPages"
+                  (click)="goToPage(currentPage + 1)">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </li>
+
+            </ul>
+
+          </nav>
+
+        </div>
+
+      }
+
+    </main>
+
+  </div>
+
+</div>

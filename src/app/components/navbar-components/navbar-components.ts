@@ -1,9 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { Categories } from '../../data/category';
-import { Inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-FormsModule
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Cart } from '../../services/cart';
 
 
 interface navItem {
@@ -20,7 +19,11 @@ interface navItem {
   templateUrl: './navbar-components.html',
   styleUrl: './navbar-components.css',
 })
-export class NavbarComponents {
+export class NavbarComponents implements OnInit {
+  private readonly cartService = inject(Cart);
+  private readonly destroyRef = inject(DestroyRef);
+
+  cartCount = 0;
 
   category = Categories;
 
@@ -38,15 +41,9 @@ export class NavbarComponents {
       path: '/shop',
   
     },
+    
     {
-      name: 'Categories',
-      path: '/category',
-      isDropDown: true,
-      exact: true
-      
-    },
-    {
-      name: 'About Us',
+      name: 'AboutUs',
       path: '/about-us',
    
     },
@@ -56,6 +53,12 @@ export class NavbarComponents {
      
     }
   ]
-  
- 
+
+  ngOnInit(): void {
+    this.cartService.cartItems$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(items => {
+        this.cartCount = items.reduce((total, item) => total + item.quantity, 0);
+      });
+  }
 }

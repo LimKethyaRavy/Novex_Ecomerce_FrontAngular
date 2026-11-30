@@ -15,7 +15,7 @@
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
     @for (item of newProduct; track item.pro_id) {
       <div class="col">
-        <div class="product-card h-100 d-flex flex-column">
+        <div class="product-card h-100 d-flex flex-column" [routerLink]="['/product', item.pro_id]">
           <div
             class="product-img-box position-relative d-flex align-items-center justify-content-center mb-3"
           >
@@ -41,11 +41,16 @@
             <span class="fs-5 fw-bold text-dark">
               {{ item.price | currency}}
             </span>
+
+                <span class="fs-5 fw-bold text-dark">
+             ៛ {{ item.price | tokhr}}
+            </span>
           </div>
 
           <button
             type="button"
             class="btn btn-add-cart w-100 d-flex align-items-center justify-content-center gap-2"
+            (click)="addToCart(item); $event.stopPropagation()"
           >
             <i class="bi bi-cart2"></i>
             <span>Add to cart</span>

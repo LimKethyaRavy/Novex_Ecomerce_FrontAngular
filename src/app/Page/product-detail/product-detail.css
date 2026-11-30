@@ -1,0 +1,23 @@
+.detail-img-box {
+  min-height: 340px;
+  background-color: #f1f4f8;
+}
+
+.detail-img {
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.related-img-box {
+  height: 180px;
+  background-color: #f1f4f8;
+}
+
+.related-img {
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.qty-group .form-control:focus {
+  box-shadow: none;
+}

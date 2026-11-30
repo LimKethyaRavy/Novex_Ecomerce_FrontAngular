@@ -5,6 +5,7 @@
 
 .product-card {
   position: relative;
+  cursor: pointer;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;

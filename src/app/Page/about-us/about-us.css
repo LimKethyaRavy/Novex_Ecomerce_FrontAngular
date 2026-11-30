@@ -1,0 +1,170 @@
+/* GLOBAL */
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #64748b;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+section h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -1.5px;
+}
+
+
+/* HERO */
+.about-hero {
+  padding: 100px 0;
+  background: #f8fafc;
+}
+
+.about-hero h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  color: #111827;
+  margin-bottom: 25px;
+}
+
+.about-hero h1 span {
+  display: block;
+  color: #2563eb;
+}
+
+.about-hero p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 490px;
+  margin-bottom: 30px;
+}
+
+.about-hero .btn {
+  padding: 13px 25px;
+  border-radius: 4px;
+}
+
+.about-image {
+  height: 430px;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* STORY */
+.story-section {
+  padding: 100px 0;
+}
+
+.story-section p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* MISSION */
+.mission-section {
+  background: #f8fafc;
+  padding: 90px 0;
+}
+
+.purpose-card {
+  background: #fff;
+  padding: 40px;
+  height: 100%;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s ease;
+}
+
+.purpose-card:hover {
+  transform: translateY(-6px);
+  border-color: #2563eb;
+}
+
+.purpose-card i {
+  font-size: 35px;
+  color: #2563eb;
+}
+
+.purpose-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 25px 0 15px;
+}
+
+.purpose-card p {
+  color: #64748b;
+  line-height: 1.8;
+}
+
+
+/* FEATURES */
+.why-section {
+  padding: 100px 0;
+}
+
+.feature-item {
+  padding: 25px 10px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-5px);
+}
+
+.feature-item i {
+  font-size: 32px;
+  color: #2563eb;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.feature-item h5 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feature-item p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+
+@media (max-width: 991px) {
+  .about-hero {
+    padding: 65px 0;
+  }
+
+  .about-image {
+    margin-top: 40px;
+    height: 350px;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-hero h1 {
+    font-size: 42px;
+  }
+
+  .story-section,
+  .why-section {
+    padding: 65px 0;
+  }
+
+  .purpose-card {
+    padding: 25px;
+  }
+}
