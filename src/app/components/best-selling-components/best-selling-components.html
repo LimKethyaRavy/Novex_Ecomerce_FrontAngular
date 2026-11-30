@@ -1,0 +1,51 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+    <h2 class="h3 fw-bold mb-0">BestSelling</h2>
+    <a routerLink="/shop" class="view-all">
+      Explore All <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @for (item of bestSelling; track item.pro_id) {
+      <div class="col">
+        <div class="product-card h-100 d-flex flex-column">
+          <div
+            class="product-img-box position-relative d-flex align-items-center justify-content-center mb-3"
+          >
+            @if (item.tage) {
+              <span
+                class="badge rounded-pill product-badge"
+                [ngClass]="{
+                  'badge-bestselling': item.tage === 'BestSelling',
+                }"
+              >
+                {{ item.tage }}
+              </span>
+            }
+
+            <img [src]="item.pro_image" [alt]="item.pro_name" class="product-img img-fluid p-3" />
+          </div>
+
+          <h6 class="product-title fw-semibold mb-1">{{ item.pro_name }}</h6>
+
+          <p class="product-desc text-muted small mb-2">{{ item.description }}</p>
+
+          <div class="d-flex align-items-baseline gap-2 mb-3 mt-auto">
+            <span class="fs-5 fw-bold text-dark">
+              {{ item.price | currency}}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-add-cart w-100 d-flex align-items-center justify-content-center gap-2"
+          >
+            <i class="bi bi-cart2"></i>
+            <span>Add to cart</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

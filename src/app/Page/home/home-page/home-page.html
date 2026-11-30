@@ -1,0 +1,38 @@
+<app-banner-components></app-banner-components>
+
+<section class="category-section">
+  <div class="container">
+    <div class="category-header">
+      <div>
+        <span class="section-label">EXPLORE COLLECTIONS</span>
+        <h2>Shop by Category</h2>
+        <p>Find the right technology for your lifestyle.</p>
+      </div>
+
+      <a routerLink="/shop" class="view-all"> Explore All <i class="bi bi-arrow-right"></i> </a>
+    </div>
+
+    <div class="row g-3">
+      @for (category of category; track category.category_id) {
+        <div class="col-6 col-md-4 col-lg">
+          <a [routerLink]="['/shop/category', category.slug]" class="category-card">
+            <div class="category-icon">
+              <i [class]="category.icon"></i>
+            </div>
+
+            <div class="category-info">
+              <h5>{{ category.category_name }}</h5>
+              <span>{{ category.productCount }} Products</span>
+            </div>
+
+            <i class="bi bi-arrow-up-right card-arrow"></i>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<app-best-selling-components></app-best-selling-components>
+
+<app-new-product-components></app-new-product-components>

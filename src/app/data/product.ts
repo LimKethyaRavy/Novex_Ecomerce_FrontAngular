@@ -1,9 +1,8 @@
 import { ProductModel } from "../model/ProductModel";
+import { productImage } from "./productImage";
 
 export const Product: ProductModel[] = [
-  // ==========================================
-  // Category 1: Smartphones (category_id: 1)
-  // ==========================================
+
   {
     pro_id: 101,
     pro_name: 'Apex Pro 16 Ultra',
@@ -95,9 +94,6 @@ export const Product: ProductModel[] = [
     tage: 'HOT',
   },
 
-  // ==========================================
-  // Category 2: Laptops & PCs (category_id: 2)
-  // ==========================================
   {
     pro_id: 201,
     pro_name: 'UltraBook X1 Carbon Gen 11',
@@ -150,7 +146,7 @@ export const Product: ProductModel[] = [
     category_id: 2,
     price: 949.0,
     description: 'Spacious 16-inch screen ideal for multitasking, spreadsheets, and media.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 207,
@@ -177,7 +173,7 @@ export const Product: ProductModel[] = [
     category_id: 2,
     price: 849.0,
     description: 'Dependable work laptop with fingerprint reader and full port selection.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 210,
@@ -189,9 +185,6 @@ export const Product: ProductModel[] = [
     tage: 'NEW',
   },
 
-  // ==========================================
-  // Category 3: Audio & ANC (category_id: 3)
-  // ==========================================
   {
     pro_id: 301,
     pro_name: 'Aerosound Max ANC Spatial',
@@ -217,7 +210,7 @@ export const Product: ProductModel[] = [
     category_id: 3,
     price: 229.0,
     description: 'Balanced studio sound with plush ear cushions for long listening sessions.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 304,
@@ -244,7 +237,7 @@ export const Product: ProductModel[] = [
     category_id: 3,
     price: 99.0,
     description: 'Low-profile monitor soundbar with USB-C and Bluetooth connectivity.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 307,
@@ -280,7 +273,7 @@ export const Product: ProductModel[] = [
     category_id: 3,
     price: 109.0,
     description: 'High-resolution USB-C headphone DAC/amp for crisp wired audio.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
 
   // ==========================================
@@ -311,7 +304,7 @@ export const Product: ProductModel[] = [
     category_id: 4,
     price: 89.0,
     description: 'Lightweight fitness tracker with 14-day battery and sleep insights.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 404,
@@ -338,7 +331,7 @@ export const Product: ProductModel[] = [
     category_id: 4,
     price: 199.0,
     description: 'Water-resistant sports watch with lap counter and recovery tracking.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 407,
@@ -365,7 +358,7 @@ export const Product: ProductModel[] = [
     category_id: 4,
     price: 79.0,
     description: 'Budget-friendly smartwatch with call alerts, step count, and music control.',
-    tage: 'HOT',
+    tage: 'BestSelling',
   },
   {
     pro_id: 410,
@@ -377,8 +370,6 @@ export const Product: ProductModel[] = [
     tage: 'NEW',
   },
 
-
-  // Category 5: Gaming Gear (category_id: 5)
 
   {
     pro_id: 501,
@@ -472,4 +463,11 @@ export const Product: ProductModel[] = [
   },
 
 
+
 ]
+
+
+  Product.forEach((product) => {
+  product.pro_image =
+    productImage[product.pro_id] ?? product.pro_image;
+});
