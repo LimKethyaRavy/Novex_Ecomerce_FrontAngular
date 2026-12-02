@@ -3,6 +3,8 @@ import { Categories } from '../../data/category';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Cart } from '../../services/cart';
+import { AuthService } from '../../services/auth-service';
+import { Router } from '@angular/router';
 
 
 interface navItem {
@@ -60,5 +62,19 @@ export class NavbarComponents implements OnInit {
       .subscribe(items => {
         this.cartCount = items.reduce((total, item) => total + item.quantity, 0);
       });
+  }
+
+  constructor(
+
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  accountClick(): void {
+    if(this.authService.isLoggedIn()) {
+      this.router.navigate(['/account']);
+    } else {
+      this.router.navigate(['/login']);
+    }
   }
 }

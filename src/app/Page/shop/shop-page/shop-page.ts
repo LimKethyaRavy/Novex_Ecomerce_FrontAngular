@@ -42,6 +42,7 @@ export class ShopPage {
   }
 
   get pageNumbers(): number[] {
+    
     return Array.from({ length: this.totalPages }, (_, index) => index + 1);
   }
 

@@ -1,0 +1,259 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap");
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background:
+    radial-gradient(700px 420px at 100% 0%, rgba(59, 91, 255, .08), transparent 70%),
+    #f6f8ff;
+}
+
+.account-container {
+  --ink: #0b1437;
+  --ink-2: #14226b;
+  --blue: #3b5bff;
+  --blue-dark: #2641d9;
+  --sky: #7fb2ff;
+  --coral: #ff6a4d;
+  --paper: #f6f8ff;
+  --line: #dde3f5;
+  --text: #1a2347;
+  --muted: #6a7399;
+  --ok: #12a37a;
+
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--text);
+}
+
+.account-container *,
+.account-container *::before,
+.account-container *::after { box-sizing: border-box; }
+
+/* ───────── HEADER BANNER ───────── */
+.account-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 36px 40px;
+  border-radius: 24px;
+  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(520px 300px at 8% 130%, rgba(255, 106, 77, .32), transparent 60%),
+    radial-gradient(520px 320px at 100% -20%, rgba(59, 91, 255, .6), transparent 62%),
+    linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+  box-shadow: 0 30px 50px -30px rgba(20, 34, 107, .6);
+}
+
+/* fine grid texture, same as the login/register brand panel */
+.account-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(90deg, #000 20%, transparent 90%);
+  -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 90%);
+  pointer-events: none;
+}
+.account-header > * { position: relative; z-index: 1; }
+
+.account-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--sky);
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(6px);
+}
+
+.account-header h2 {
+  margin: 0 0 8px;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+
+.account-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,.72);
+}
+
+.logout-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 12px;
+  font: 600 .92rem "DM Sans", sans-serif;
+  color: #fff;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.logout-btn:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.logout-btn:active { transform: scale(.98); }
+.logout-btn i { transition: transform .2s; }
+.logout-btn:hover i { transform: translateX(3px); }
+
+/* ───────── CONTENT GRID ───────── */
+.account-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.account-card {
+  padding: 32px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -36px rgba(20, 34, 107, .28);
+}
+
+/* ───────── PROFILE CARD ───────── */
+.account-content > .account-card:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-icon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  font-size: 2.2rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  box-shadow:
+    0 0 0 6px #fff,
+    0 0 0 8px var(--line),
+    0 16px 28px -10px rgba(59, 91, 255, .7);
+}
+
+.account-card h4 {
+  margin: 0 0 4px;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.account-content > .account-card:first-child p {
+  margin: 0 0 18px;
+  font-size: .93rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.member-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ok);
+  background: rgba(18, 163, 122, .1);
+  border: 1px solid rgba(18, 163, 122, .25);
+}
+
+/* ───────── ACCOUNT INFORMATION ───────── */
+.account-card h5 {
+  margin: 0 0 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.info-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.info-item span {
+  flex: none;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.info-item strong {
+  font-weight: 600;
+  font-size: .98rem;
+  text-align: right;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ───────── KEYBOARD FOCUS ───────── */
+.logout-btn:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width: 800px) {
+  .account-container { padding: 20px 16px 48px; }
+
+  .account-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+
+  .account-content { grid-template-columns: 1fr; }
+  .account-card { padding: 26px 22px; }
+}
+
+@media (max-width: 420px) {
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .info-item strong { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-container * { transition: none !important; }
+}

@@ -1,16 +1,10 @@
-
-
 <div class="cart-page">
   <div class="container cart-container">
-
-
     <div class="cart-header">
       <div>
         <span class="cart-label">NOVEX / SHOPPING</span>
         <h1>My Shopping Cart</h1>
-        <p class="cart-subtitle">
-          Review your items and get ready to checkout.
-        </p>
+        <p class="cart-subtitle">Review your items and get ready to checkout.</p>
       </div>
 
       <div class="cart-count">
@@ -20,12 +14,8 @@
     </div>
 
     @if (cartItems.length > 0) {
-
       <div class="row g-4">
-
-   
         <div class="col-lg-8">
-
           <div class="cart-list-header">
             <span>PRODUCT</span>
             <span>PRICE</span>
@@ -34,47 +24,34 @@
           </div>
 
           <div class="cart-items">
-
             @for (item of cartItems; track item.product.pro_id) {
-
               <div class="cart-item">
-
-               
                 <div class="cart-product">
-
                   <div class="product-image">
-                    <img
-                      [src]="item.product.pro_image"
-                      [alt]="item.product.pro_name"
-                    />
+                    <img [src]="item.product.pro_image" [alt]="item.product.pro_name" />
                   </div>
 
                   <div class="product-info">
                     <h5>{{ item.product.pro_name }}</h5>
 
-                    <p class="product-category">
-                      NOVEX Electronics
-                    </p>
+                    <p class="product-category">NOVEX Electronics</p>
 
-                    <button
-                      class="remove-btn"
-                      (click)="removeItem(item)"
-                    >
+                    <button class="remove-btn" (click)="removeItem(item)">
                       <i class="bi bi-trash3"></i>
                       Remove
                     </button>
                   </div>
-
                 </div>
 
-                
-                <div class="item-price">
-                  ៛ {{ item.product.price | tokhr }}
+                <div class="price-order">
+                  <div class="item-price">
+                    {{ item.product.price | currency: 'USD' }}
+                  </div>
+
+                  <div class="item-price">៛ {{ item.product.price | tokhr }}</div>
                 </div>
 
-           
                 <div class="quantity-control">
-
                   <button
                     class="quantity-btn"
                     (click)="decreaseQty(item)"
@@ -94,52 +71,57 @@
                   >
                     <i class="bi bi-plus"></i>
                   </button>
-
                 </div>
 
-               
-                <div class="item-total">
-                  ៛ {{ (item.product.price * item.quantity) | tokhr }}
-                </div>
+                <div class="main-total">
+                  <div class="item-total">
+                    {{ item.product.price * item.quantity | currency: 'USD' }}
+                  </div>
 
+                  <div class="item-total">
+                    <div class="item-total">៛ {{ item.product.price * item.quantity | tokhr }}</div>
+                  </div>
+                </div>
               </div>
-
             }
-
           </div>
 
           <div class="cart-actions">
-
             <a routerLink="/shop" class="continue-shopping">
               <i class="bi bi-arrow-left"></i>
               Continue Shopping
             </a>
 
-            <button
-              class="clear-cart-btn"
-              (click)="clearCart()"
-            >
+            <button class="clear-cart-btn" (click)="clearCart()">
               <i class="bi bi-trash3"></i>
               Clear Cart
             </button>
-
           </div>
-
         </div>
 
-      
         <div class="col-lg-4">
-
           <div class="order-summary">
-
             <div class="summary-header">
               <h4>Order Summary</h4>
               <span>{{ totalQuantity }} items</span>
             </div>
 
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <span>៛ {{ subtotal | tokhr }}</span>
+            <div class="summary-row d-flex flex-column flex-sm-row justify-content-between align-items-center">
+              <span>Subtotal USD</span>
+
+               <span> {{ subtotal | currency }}</span>
+
+            </div>
+
+
+
+            <div class="summary-row d-flex flex-column flex-sm-row justify-content-between align-items-center">
+
+              <span>Subtotal KHR</span>
+
+               <span>៛ {{ subtotal | tokhr }}</span>
+
+
             </div>
 
             <div class="summary-row">
@@ -159,7 +141,7 @@
                 <span>You unlocked free shipping!</span>
               } @else {
                 <span>
-                Spend ៛ {{ (100 - subtotal) | tokhr }}
+                  Spend ៛ {{ 100 - subtotal | tokhr }}
                   more for free shipping.
                 </span>
               }
@@ -168,14 +150,17 @@
             <div class="summary-divider"></div>
 
             <div class="summary-total">
-              <span>Grand Total</span>
+              <span>Grand Total USD:</span>
+              <strong>{{ grandTotal | currency }}</strong>
+            </div>
+
+            
+            <div class="summary-total">
+              <span>Grand Total KHR:</span>
               <strong>៛ {{ grandTotal | tokhr }}</strong>
             </div>
 
-            <button
-              class="checkout-btn"
-              (click)="proceedToCheckout()"
-            >
+            <button class="checkout-btn" (click)="proceedToCheckout()">
               Proceed to Checkout
               <i class="bi bi-arrow-right"></i>
             </button>
@@ -184,12 +169,10 @@
               <i class="bi bi-shield-check"></i>
               Secure and reliable checkout
             </div>
-
           </div>
 
           <!-- Benefits -->
           <div class="cart-benefits">
-
             <div class="benefit-item">
               <i class="bi bi-truck"></i>
               <div>
@@ -205,37 +188,24 @@
                 <p>Shop with confidence</p>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     } @else {
-
-
       <div class="empty-cart">
-
         <div class="empty-cart-icon">
           <i class="bi bi-bag"></i>
         </div>
 
         <h2>Your cart is empty</h2>
 
-        <p>
-          Looks like you haven't discovered your next favorite
-          tech gadget yet.
-        </p>
+        <p>Looks like you haven't discovered your next favorite tech gadget yet.</p>
 
         <a routerLink="/shop" class="empty-cart-btn">
           Explore Products
           <i class="bi bi-arrow-right"></i>
         </a>
-
       </div>
-
     }
-
   </div>
 </div>

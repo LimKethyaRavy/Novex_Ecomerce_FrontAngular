@@ -4,10 +4,13 @@ import { CartItem } from '../../../model/CartItem';
 import { Cart } from '../../../services/cart';
 import { Router, RouterLink } from '@angular/router';
 import { TokhrPipe } from '../../../pipes/tokhr-pipe';
+import { CurrencyPipe } from '@angular/common';
+
+
 
 @Component({
   selector: 'app-cart-page',
-  imports: [RouterLink, TokhrPipe],
+  imports: [RouterLink, TokhrPipe, CurrencyPipe],
   templateUrl: './cart-page.html',
   styleUrl: './cart-page.css',
 })

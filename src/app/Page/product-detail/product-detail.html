@@ -1,7 +1,7 @@
 
 <div class="container py-4 px-lg-5">
 
-  <!-- Back to Shop Link -->
+
   <div class="mb-4">
     <a routerLink="/shop" class="btn btn-light border rounded-pill px-3 py-2 text-decoration-none small fw-medium">
       &larr; Back to Shop
@@ -9,11 +9,10 @@
   </div>
 
   @if (product) {
-    <!-- Main Product Detail Card -->
+
     <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5">
       <div class="row g-4 g-lg-5 align-items-center">
 
-        <!-- Left: Product Image -->
         <div class="col-12 col-md-6">
           <div class="detail-img-box position-relative d-flex align-items-center justify-content-center rounded-4 p-4">
             @if (product.tage) {
@@ -34,8 +33,6 @@
               class="img-fluid detail-img">
           </div>
         </div>
-
-        <!-- Right: Product Info & Actions -->
         <div class="col-12 col-md-6">
           <div class="text-uppercase text-muted small fw-semibold mb-2">
             Category #{{ product.category_id }}
@@ -51,7 +48,6 @@
             {{ product.description }}
           </p>
 
-          <!-- Quantity + Add to Cart -->
           <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
             <div class="input-group qty-group border rounded-pill overflow-hidden" style="width: 130px;">
               <button
@@ -77,8 +73,8 @@
 
             <button
               type="button"
-              class="btn btn-primary rounded-pill px-4 py-2 fw-semibold flex-grow-1 flex-sm-grow-0">
-              (click)="addToCart()">
+              class="btn btn-primary rounded-pill px-4 py-2 fw-semibold flex-grow-1 flex-sm-grow-0" (click)="addToCart()">
+              
               Add to Cart
             </button>
           </div>

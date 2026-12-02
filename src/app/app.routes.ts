@@ -5,6 +5,9 @@ import { ProductDetail } from './Page/product-detail/product-detail';
 import { CartPage } from './Page/cart/cart-page/cart-page';
 import { AboutUs } from './Page/about-us/about-us';
 import { ContactPage } from './Page/contact-page/contact-page';
+import { Login } from './Page/auth/login/login';
+import { Register } from './Page/auth/register/register';
+import { Account } from './Page/account/account';
 
 export const routes: Routes = [
     
@@ -26,6 +29,15 @@ export const routes: Routes = [
     },
     {
         path: 'contact', component: ContactPage
+    },
+    {
+        path: 'login', component: Login
+    },
+    {
+        path: 'register', component: Register
+    },
+    {
+        path: 'account', component: Account
     }
 
     

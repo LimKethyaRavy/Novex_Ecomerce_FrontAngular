@@ -1,12 +1,13 @@
 <header class="sticky-top bg-white border-bottom">
   <nav class="navbar navbar-expand-lg navbar-light py-3">
     <div class="container">
-  
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-dark m-0" routerLink="/">
-        <img class="brand-icon" src="../assets/icon/NavIcon.png" alt="">
+      <a
+        class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-dark m-0"
+        routerLink="/"
+      >
+        <img class="brand-icon" src="../assets/icon/NavIcon.png" alt="" />
       </a>
 
-   
       <button
         class="navbar-toggler border-0 shadow-none"
         type="button"
@@ -19,43 +20,47 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-  
       <div class="collapse navbar-collapse" id="novexNavbar">
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
           @for (item of navbar; track item.name) {
-        
-              <li class="nav-item">
-                <a
-                  class="nav-link novex-link"
-                  [routerLink]="item.path"
-                  routerLinkActive="active-link"
-                  [routerLinkActiveOptions]="{ exact: !!item.exact }"
-                >
-                {{item.name}}
-                </a>
-              </li>
-            }
-          
+            <li class="nav-item">
+              <a
+                class="nav-link novex-link"
+                [routerLink]="item.path"
+                routerLinkActive="active-link"
+                [routerLinkActiveOptions]="{ exact: !!item.exact }"
+              >
+                {{ item.name }}
+              </a>
+            </li>
+          }
         </ul>
 
         <div class="d-flex align-items-center gap-4 mt-3 mt-lg-0">
-   
           <a routerLink="/shop" class="nav-icon-btn text-dark" aria-label="Search">
             <i class="fa-solid fa-magnifying-glass"></i>
           </a>
 
-       
-          <a routerLink="/cart" class="nav-icon-btn text-dark position-relative" [attr.aria-label]="'Shopping cart, ' + cartCount + ' items'">
+          <a
+            routerLink="/cart"
+            class="nav-icon-btn text-dark position-relative"
+            [attr.aria-label]="'Shopping cart, ' + cartCount + ' items'"
+          >
             <i class="fa-solid fa-cart-shopping"></i>
             @if (cartCount > 0) {
-              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary cart-badge">
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary cart-badge"
+              >
                 {{ cartCount }}
               </span>
             }
           </a>
 
-        
-          <a routerLink="/auth" class="user-avatar-btn d-inline-flex align-items-center justify-content-center rounded-circle text-dark" aria-label="Account">
+          <a
+            (click)="accountClick()"
+            class="user-avatar-btn d-inline-flex align-items-center justify-content-center rounded-circle text-dark"
+            aria-label="Account"
+          >
             <i class="fa-regular fa-user"></i>
           </a>
         </div>

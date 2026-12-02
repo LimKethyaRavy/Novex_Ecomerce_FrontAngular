@@ -15,7 +15,7 @@
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
     @for (item of newProduct; track item.pro_id) {
       <div class="col">
-        <div class="product-card h-100 d-flex flex-column" [routerLink]="['/product', item.pro_id]">
+        <div class="product-card h-100 d-flex flex-column" [routerLink]="['/product', item.pro_id]" data-aos="fade-up">
           <div
             class="product-img-box position-relative d-flex align-items-center justify-content-center mb-3"
           >
