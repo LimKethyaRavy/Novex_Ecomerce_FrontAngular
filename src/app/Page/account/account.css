@@ -225,13 +225,12 @@
   overflow-wrap: anywhere;
 }
 
-/* ───────── KEYBOARD FOCUS ───────── */
+
 .logout-btn:focus-visible {
   outline: 3px solid var(--sky);
   outline-offset: 2px;
 }
 
-/* ───────── RESPONSIVE ───────── */
 @media (max-width: 800px) {
   .account-container { padding: 20px 16px 48px; }
 

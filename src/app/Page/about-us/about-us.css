@@ -123,7 +123,7 @@ section h2 {
 }
 
 
-/* FEATURES */
+
 .why-section {
   padding: 100px 0;
 }
@@ -140,9 +140,12 @@ section h2 {
 
 .feature-item i {
   font-size: 32px;
-  color: #2563eb;
+  color: black;
   margin-bottom: 20px;
-  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .feature-item h5 {
